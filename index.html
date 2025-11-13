@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 Happy Birthday! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #f7dc6f, #bb8fce);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .cake {
+            font-size: 120px;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .cake:hover {
+            transform: scale(1.2);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h1 {
+            color: white;
+            font-size: 3em;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            margin: 20px 0;
+            animation: colorChange 3s infinite;
+        }
+
+        @keyframes colorChange {
+            0%, 100% { color: #fff; }
+            25% { color: #ffeb3b; }
+            50% { color: #ff4081; }
+            75% { color: #00e676; }
+        }
+
+        .message {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .message p {
+            color: #333;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+
+        .button {
+            background: linear-gradient(45deg, #ff6b6b, #ff4081);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+
+        .button:active {
+            transform: scale(0.95);
+        }
+
+        .balloons {
+            position: fixed;
+            bottom: -100px;
+            animation: float 6s ease-in-out infinite;
+            font-size: 60px;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-100vh) translateX(50px); }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            animation: fall 3s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes fall {
+            0% { top: -10%; transform: rotate(0deg); }
+            100% { top: 110%; transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        input {
+            padding: 15px;
+            font-size: 1.1em;
+            border: 3px solid #ff4081;
+            border-radius: 10px;
+            margin: 10px 0;
+            width: 100%;
+            max-width: 300px;
+            font-family: inherit;
+        }
+
+        .party-mode {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px) rotate(-5deg); }
+            75% { transform: translateX(10px) rotate(5deg); }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2em; }
+            .cake { font-size: 80px; }
+            .message p { font-size: 1em; }
+            .button { padding: 12px 24px; font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="startScreen">
+            <div class="cake" onclick="startCelebration()">🎂</div>
+            <h1>Click the Cake!</h1>
+            <input type="text" id="nameInput" placeholder="Enter birthday person's name" maxlength="20">
+        </div>
+
+        <div id="celebrationScreen" class="hidden">
+            <h1>Happy Birthday<br><span id="displayName"></span>! 🎉</h1>
+            <div class="message">
+                <p>🎈 May your day be filled with joy, laughter, and endless cake! 🍰</p>
+                <p>Here's to another amazing year ahead! 🌟</p>
+            </div>
+            <button class="button" onclick="createConfetti()">🎊 More Confetti!</button>
+            <button class="button" onclick="playMusic()">🎵 Celebrate!</button>
+            <button class="button" onclick="reset()">🔄 Restart</button>
+        </div>
+    </div>
+
+    <script>
+        function startCelebration() {
+            const name = document.getElementById('nameInput').value || 'Friend';
+            document.getElementById('displayName').textContent = name;
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('celebrationScreen').classList.remove('hidden');
+            
+            createBalloons();
+            createConfetti();
+            document.body.classList.add('party-mode');
+            setTimeout(() => document.body.classList.remove('party-mode'), 500);
+        }
+
+        function createBalloons() {
+            const colors = ['🎈', '🎈', '🎈', '🎈'];
+            const balloonColors = ['red', 'blue', 'yellow', 'purple'];
+            
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const balloon = document.createElement('div');
+                    balloon.className = 'balloons';
+                    balloon.textContent = colors[Math.floor(Math.random() * colors.length)];
+                    balloon.style.left = Math.random() * 100 + '%';
+                    balloon.style.animationDelay = Math.random() * 2 + 's';
+                    balloon.style.animationDuration = (4 + Math.random() * 3) + 's';
+                    document.body.appendChild(balloon);
+                    
+                    setTimeout(() => balloon.remove(), 6000);
+                }, i * 300);
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f7dc6f', '#bb8fce', '#ff4081', '#00e676'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 50);
+            }
+        }
+
+        function playMusic() {
+            alert('🎵 Imagine the Happy Birthday song playing! 🎵\n\n♪ Happy Birthday to you! ♪');
+            createBalloons();
+            document.body.classList.add('party-mode');
+            setTimeout(() => document.body.classList.remove('party-mode'), 500);
+        }
+
+        function reset() {
+            document.getElementById('celebrationScreen').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+            document.getElementById('nameInput').value = '';
+        }
+    </script>
+</body>
+</html>
